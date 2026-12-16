@@ -226,7 +226,7 @@ function Consulta({ filial, range, exportar, atualizar }: Props & { atualizar: (
                       key={i}
                       style={{
                         height: Math.max(4, (n / pico) * 100) + "%",
-                        background: n === pico ? "#a5cdff" : "#4d83fc",
+                        background: n === pico ? "#60a5fa" : "#2563eb",
                       }}
                     />
                   ))}

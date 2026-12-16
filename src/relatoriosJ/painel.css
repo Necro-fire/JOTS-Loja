@@ -1,12 +1,12 @@
 .jr {
-  color: #f7f9ff;
+  color: hsl(var(--foreground));
   font-size: 16px;
   line-height: 1.4;
   min-width: 0;
-  --linha: #292e39;
-  --azul: #8db2ff;
-  --verde: #56e2c3;
-  --cinza: #b1bcd0;
+  --linha: hsl(var(--border));
+  --azul: #60a5fa;
+  --verde: #34d399;
+  --cinza: hsl(var(--muted-foreground));
 }
 .jr .jr-grid {
   display: grid;
@@ -17,9 +17,10 @@
 .jr section,
 .jr.jr-modal {
   border: 1px solid var(--linha);
-  background: #13161e;
-  border-radius: 18px;
-  padding: 20px;
+  background: hsl(var(--card));
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 16px;
   min-width: 0;
 }
 .jr small,
@@ -37,8 +38,8 @@
 }
 .jr h2 {
   font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .jr b {
   font-weight: 650;
@@ -68,10 +69,6 @@
 .jr .jr-meta {
   margin-bottom: 10px;
 }
-.jr:not(.jr-modal) > .jr-meta small,
-.jr:not(.jr-modal) > .jr-meta button {
-  color: hsl(var(--foreground));
-}
 .jr .jr-centro {
   width: 100%;
   margin-top: 8px;
@@ -80,9 +77,9 @@
 .jr .jr-compra button {
   position: relative;
   padding: 10px 12px;
-  border: 1px solid #323847;
-  border-radius: 11px;
-  background: #1a1e28;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: hsl(var(--background));
   font-size: 14px;
   white-space: nowrap;
 }
@@ -105,13 +102,8 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.jr .jr-hero {
-  background: linear-gradient(115deg, #172848, #101927);
-  border-color: #273c5c;
-}
-.jr .jr-hero small,
 .jr .jr-hero button {
-  color: #c1d4f6;
+  color: var(--azul);
 }
 .jr .jr-main {
   margin: 5px 0 16px;
@@ -152,10 +144,10 @@
 }
 .jr .jr-cols > div + div {
   padding-left: 16px;
-  border-left: 1px solid #ffffff2a;
+  border-left: 1px solid var(--linha);
 }
 .jr .jr-hero .jr-cols {
-  border-top: 1px solid #ffffff25;
+  border-top: 1px solid var(--linha);
   padding-top: 14px;
   margin: 0;
   grid-template-columns: 1fr 1.25fr;
@@ -182,7 +174,7 @@
 .jr .jr-track,
 .jr .jr-bar > div + div {
   height: 12px;
-  background: #272e3c;
+  background: hsl(var(--secondary));
   display: flex;
   border-radius: 5px;
   overflow: hidden;
@@ -190,7 +182,7 @@
 }
 .jr .jr-track i,
 .jr .jr-bar i {
-  background: #688fff;
+  background: hsl(var(--primary));
 }
 .jr .jr-track i:nth-child(2) {
   background: var(--verde);
@@ -218,16 +210,16 @@
   margin: 14px 0;
 }
 .jr .jr-filtros button {
-  border-radius: 24px;
-  border: 1px solid #343949;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
   padding: 9px 13px;
   font-size: 14px;
-  color: #bec7d7;
+  color: var(--cinza);
 }
 .jr .jr-filtros button[aria-pressed="true"] {
-  background: #253754;
-  color: #c5dbff;
-  border-color: #355178;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
 }
 .jr .jr-item {
   padding: 13px 0;
@@ -252,10 +244,10 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: #eef1f7;
-  color: #253754;
+  background: hsl(var(--secondary));
+  color: var(--cinza);
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 .jr .jr-foto img {
   width: 100%;
@@ -267,10 +259,8 @@
   width: 100%;
   height: 148px;
 }
-.jr .jr-compra,
 .jr .jr-alerta {
-  background: linear-gradient(115deg, #241f1a, #18191f);
-  border-color: #503d2b;
+  border: 1px solid #f59e0b66;
 }
 .jr .jr-compra svg,
 .jr .jr-aviso,
@@ -279,14 +269,14 @@
 }
 .jr .jr-alerta {
   padding: 14px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 14px;
   margin-bottom: 10px;
 }
 .jr .jr-compra button {
-  background: #3e2d20;
-  border-color: #634a34;
-  color: #ffd292;
+  background: hsl(var(--background));
+  border-color: var(--linha);
+  color: #ffca7a;
 }
 .jr .jr-compra .jr-row > div {
   margin-right: auto;

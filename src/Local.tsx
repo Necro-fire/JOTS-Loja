@@ -108,7 +108,7 @@ export default function Local(){
         <main className="flex flex-1 min-h-0" aria-label={aba==="mala"?"Mala":"Gestão de vendedores"}>
           <ExternoLocal key={aba} gestao={aba==="gestao"} voltar={voltar}/>
         </main>
-      ) : <Suspense fallback={<p className="p-4">Abrindo…</p>}>{relatorios?<main className="max-w-6xl mx-auto p-4"><Painel filial="1" range={periodo} exportar/></main>:pdv?<PDV/>:<Produtos/>}</Suspense>}
+      ) : <Suspense fallback={<p className="p-4">Abrindo…</p>}>{relatorios?<main className="p-4 space-y-4"><div><h1 className="text-title font-semibold tracking-tighter">Relatórios</h1><p className="text-ui text-muted-foreground">Vendas e recompra</p></div><Painel filial="1" range={periodo} exportar/></main>:pdv?<PDV/>:<Produtos/>}</Suspense>}
       <Toaster theme="dark" richColors/>
     </div>
   </TooltipProvider></QueryClientProvider></MemoryRouter>;
