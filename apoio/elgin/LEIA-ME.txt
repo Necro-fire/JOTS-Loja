@@ -1,0 +1,10 @@
+Estação de etiquetas da matriz • Windows e Chrome
+
+Paulo, confira o endereço na linha site de Elgin-Matriz.cmd. O endereço previsto é https://usejots.com.br/produtos. Confirme o domínio e a rota da loja antes de abrir. Para homologar, use uma cópia do arquivo com a URL HTTPS de homologação e outro nome de pasta em jotsProfile, por exemplo JOTS-Etiquetas-Homologacao. Não reutilize o perfil de teste na loja.
+
+1. Conecte a Elgin L42 Pro e confirme que está disponível e definida como impressora padrão no PC dedicado. O atalho confere o nome da impressora e a última seleção do Chrome. Não altera o padrão do Windows.
+2. Abra Elgin-Matriz.cmd. Na primeira configuração, entre com a conta autorizada e use a impressão manual de uma etiqueta da matriz. Selecione a Elgin e o papel JOTS 95 × 12 mm. Use 100%, nenhuma margem, sem cabeçalho ou rodapé, todas as páginas e uma cópia. Confira a saída. Feche apenas a janela de configuração da Jots, aguarde alguns segundos e abra o mesmo arquivo de novo.
+3. Use a janela exclusiva do Chrome aberta pelo atalho. Ela permite impressão direta. Não use esse perfil para outros sites. Selecione Produtos, filial 1 e Receber do celular. Aguarde “Aguardando o celular”. Mantenha uma única estação ativa e o computador acordado.
+4. No celular, abra o sistema do mesmo ambiente, selecione Produtos, filial 1 e Cadastrar por foto. Confira a quantidade de peças e a quantidade de etiquetas separadamente. Envie uma vez. Verifique o código no papel e no leitor.
+5. Se houver dúvida, não toque repetidamente. Confira a fila do sistema, a fila do Windows e a impressão física. Os pedidos anteriores à ativação da janela ficam para revisão. Uma reserva em curso pode levar até dez minutos para expirar. Não refaça o cadastro para recuperar uma etiqueta.
+6. Para encerrar, pare o recebimento, saia da conta e feche a janela. Se o atalho falhar, use a impressão manual enquanto o responsável revisa a estação. O atalho antigo de teste continua apontando para a prévia.
