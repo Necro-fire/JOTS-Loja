@@ -81,6 +81,10 @@ async function sync(){
   if(perfil==='externo')restaurar(lista())
  }
 }
+if(vinculo && parent.jotsTreinoLocal){
+ document.querySelector('header b').textContent='Mala · Vendedor externo'
+ vinculo.sincronizarAntesDeSair=sync
+}
 $('sync').onclick=sync
 if(vinculo){$('sair').hidden=false;$('sair').onclick=()=>vinculo.sair()}
 $('tela').src='vendedor.html?manual=1&wally=1&v=26'

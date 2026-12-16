@@ -19,17 +19,17 @@ Para testar sem login, deixe as variáveis do Supabase vazias. Use apenas dados 
 | --- | --- |
 | Produtos | Cadastro por fotos, duplicidade, foto dupla, catálogo e etiqueta de teste |
 | PDV · Bipagem | Digite 100000004 em Buscar armação ou use a etiqueta de teste. O caixa fica fechado. |
-| Relatórios | Painel de 30 dias com vendas fictícias, ranking, estoque e exportação. Esses exemplos são independentes do PDV e do Wally. |
-| [Wally · Vendedor externo](http://127.0.0.1:8080/teste-externo) | Venda manual, clientes, visitas, resumo para WhatsApp, metas e prêmios |
-| [Gestão de vendedores](http://127.0.0.1:8080/teste-gestao) | Totais, vendas, visitas, cadastros e evolução por dia e por vendedor |
+| Relatórios | Painel de 30 dias com vendas fictícias, ranking, estoque e exportação. Esses exemplos são independentes do PDV e da Mala. |
+| **Mala** (Wally) | Venda manual, clientes, visitas, resumo para WhatsApp, metas e prêmios |
+| **Gestão de vendedores** | Totais, vendas, visitas, cadastros e evolução por dia e por vendedor |
 
-As duas telas de vendas externas abrem em novas abas. Se a porta mudar, use os atalhos da tela inicial. O comando `npm run dev:externos` abre diretamente a gestão.
+Todas as opções abrem na mesma tela, com o menu principal no topo. Em telas pequenas, procure **PDV** e **Gestão**. Os endereços anteriores `/teste-externo` e `/teste-gestao` também abrem o menu principal com a opção correspondente selecionada.
 
-## Conferência em duas abas
+## Conferência no menu principal
 
-1. No mesmo navegador e na mesma porta, abra a tela do vendedor e a de gestão. Use somente dados fictícios.
-2. Em Nova venda, selecione Ótica Central, adicione 3 Basic e 3 Premium, escolha Pix e confirme. O resultado esperado é R$ 279,00 e 6 armações. Aguarde a sincronização antes de fechar a aba.
-3. Em Gestão, toque em Atualizar ou aguarde até 10 segundos. Confira o dia, o vendedor, o cliente, a quantidade e o pagamento. Abra Ver itens. Em uma base vazia, faltam 294 armações para o primeiro prêmio.
+1. Selecione **Mala** no menu superior. Use somente dados fictícios.
+2. Em Nova venda, selecione Ótica Central, adicione 3 Basic e 3 Premium, escolha Pix e confirme. O resultado esperado é R$ 279,00 e 6 armações.
+3. Selecione **Gestão de vendedores** no mesmo menu. Confira o dia, o vendedor, o cliente, a quantidade e o pagamento. Abra Ver itens. Em uma base vazia, faltam 294 armações para o primeiro prêmio.
 4. Selecione outra data no gráfico ou no Histórico diário do mês. Confira os filtros e as abas Vendas, Visitas e Cadastros.
 5. Use Ver exemplo com 2 vendedores para comparar dois perfis fictícios. Voltar ao teste restaura a leitura dos lançamentos locais. Os valores do exemplo não entram nas vendas.
 6. O modo local guarda dados no navegador. Para testar entre dispositivos use o banco de homologação e duas contas autorizadas.

@@ -11,6 +11,9 @@ vi.mock("@/hooks/useCaixa",()=>import("../dadosLocais"));
 vi.mock("@/hooks/useDescontosAtacado",()=>import("../dadosLocais"));
 vi.mock("@/hooks/useConsignados",()=>import("../dadosLocais"));
 beforeEach(()=>{
+  history.replaceState(null, "", "/");
+  vi.stubEnv("VITE_SUPABASE_URL", "");
+  vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "");
   vi.stubEnv("VITE_JOTS_PILOTO","matriz-adm");
   vi.stubGlobal("scrollTo",vi.fn());
   vi.stubGlobal("ResizeObserver",class {observe(){} unobserve(){} disconnect(){}});
@@ -39,3 +42,36 @@ it("abre o PDV, aceita duas leituras do código e respeita o saldo",async()=>{
     expect(campo).toHaveValue("");
   }
 },12000);
+
+it("alterna Mala e Gestão no menu principal e mantém os lançamentos locais", async () => {
+  const chave = "jots.local.equipe27.venda.teste-menu";
+  try {
+    render(<Local/>);
+    const navegar = (name:string) => fireEvent.click(screen.getByRole("button", {name}));
+    expect(screen.getByRole("navigation", {name:"Menu principal"}).querySelector("a")).toBeNull();
+    navegar("Mala");
+    expect(screen.getByTitle("Mala")).toHaveAttribute("src","/vendedor-externo/index.html");
+    await window.jotsExterno!.enviar([{tipo:"venda", id:"teste-menu", dados:{total:27900}}],0);
+    navegar("Gestão de vendedores");
+    expect(screen.getByTitle("Gestão de vendedores")).toHaveAttribute("src","/vendedor-externo/gestao.html");
+    expect(window.jotsExterno).toBeUndefined();
+    expect(await window.jotsGestaoExterna!("2026-12-01")).toMatchObject({
+      eventos: [expect.objectContaining({chave:"teste-menu", dados:{total:27900}})]
+    });
+    navegar("Produtos");
+    expect(window.jotsGestaoExterna).toBeUndefined();
+    expect(window.jotsTreinoLocal).toBeUndefined();
+    expect(screen.getByRole("button",{name:"Produtos", pressed:true})).toBeVisible();
+  } finally {
+    localStorage.removeItem(chave);
+  }
+});
+
+it.each([["/teste-externo","Mala"],["/teste-gestao","Gestão de vendedores"]])(
+  "abre o link anterior %s com o menu principal", (url,nome) => {
+    history.replaceState(null,"",url);
+    render(<Local/>);
+    expect(screen.getByRole("button",{name:nome,pressed:true})).toBeVisible();
+    expect(screen.getByTitle(nome)).toBeInTheDocument();
+  }
+);
