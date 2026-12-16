@@ -13,6 +13,7 @@ import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
 // Cada tela vira um arquivo próprio, baixado só quando a rota é aberta.
+const VendedoresExternos = lazyWithRetry(() => import("./pages/VendedoresExternos"));
 const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
 const PDV = lazyWithRetry(() => import("./pages/PDV"));
 const Produtos = lazyWithRetry(() => import("./pages/Produtos"));
@@ -52,6 +53,7 @@ const router = createBrowserRouter([
       { path: "/produtos", element: <ProtectedRoute module="produtos" action="view"><Produtos /></ProtectedRoute> },
       { path: "/clientes", element: <ProtectedRoute module="clientes" action="view"><Clientes /></ProtectedRoute> },
       { path: "/funcionarios", element: <ProtectedRoute module="funcionarios" action="view"><Funcionarios /></ProtectedRoute> },
+      { path: "/vendedores-externos", element: <VendedoresExternos /> },
       { path: "/vendas", element: <ProtectedRoute module="vendas" action="view"><Vendas /></ProtectedRoute> },
       { path: "/estoque", element: <ProtectedRoute module="estoque" action="view"><Estoque /></ProtectedRoute> },
       { path: "/caixa", element: <ProtectedRoute module="caixa" action="view"><Caixa /></ProtectedRoute> },

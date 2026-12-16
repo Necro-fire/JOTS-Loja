@@ -2,15 +2,19 @@ import {lazy,Suspense,useState} from "react";
 import {MemoryRouter} from "react-router-dom";
 import {QueryClientProvider} from "@tanstack/react-query";
 import {Toaster,toast} from "sonner";
-import {ScanBarcode,Glasses} from "lucide-react";
+import {subDays} from "date-fns";
+import {ScanBarcode,Glasses,ChartColumn,BriefcaseBusiness,Users} from "lucide-react";
 import {consultas,useProducts} from "./dadosLocais";
 import {svgEtiqueta} from "./lib/etiquetaJ";
 import {TooltipProvider} from "./components/ui/tooltip";
 const Produtos=lazy(()=>import("./pages/Produtos"));
 const PDV=lazy(()=>import("./pages/PDV"));
 
+const Painel=lazy(()=>import("./relatoriosJ/Painel"));
 export default function Local(){
-  const [pdv,mudar]=useState(false);
+  const [aba,mudar]=useState("produtos");
+  const [periodo]=useState(()=>({from:subDays(new Date(),29),to:new Date()}));
+  const pdv=aba==="pdv", relatorios=aba==="relatorios";
   const {data}=useProducts();
   const [id,selecionar]=useState("");
   const atual=data.find(p=>p.id===id)??data[0];
@@ -41,11 +45,14 @@ export default function Local(){
       <header className="border-b bg-card">
         <nav className="flex flex-wrap gap-2 items-center px-4 py-3">
           <img alt="JOTS" src="/jots-logo.png" className="w-16 h-9 object-contain mr-3"/>
-          <button className={botao} aria-pressed={!pdv} onClick={()=>mudar(false)}><Glasses size={17}/>Produtos</button>
-          <button className={botao} aria-pressed={pdv} onClick={()=>mudar(true)}><ScanBarcode size={17}/>PDV · Bipagem</button>
+          <button className={botao} aria-pressed={aba==="produtos"} onClick={()=>mudar("produtos")}><Glasses size={17}/>Produtos</button>
+          <button className={botao} aria-pressed={pdv} onClick={()=>mudar("pdv")}><ScanBarcode size={17}/>PDV · Bipagem</button>
+          <button className={botao} aria-pressed={relatorios} onClick={()=>mudar("relatorios")}><ChartColumn size={17}/>Relatórios</button>
+          <a className={botao} href="/teste-externo" target="_blank" rel="noopener"><BriefcaseBusiness size={17}/>Wally · Vendedor externo</a>
+          <a className={botao} href="/teste-gestao" target="_blank" rel="noopener"><Users size={17}/>Gestão de vendedores</a>
           <span className="ml-auto text-xs text-emerald-300">Teste local · Estoque temporário</span>
         </nav>
-        <div className="px-4 pb-3 text-sm text-muted-foreground">
+        {relatorios?<p className="px-4 pb-3 text-sm text-muted-foreground">Últimos 30 dias · Vendas e estoque fictícios, independentes do PDV e do Wally.</p>:<div className="px-4 pb-3 text-sm text-muted-foreground">
           {pdv?<>Bipe ou digite <b className="text-foreground select-all">{atual.barcode}</b> em Buscar armação. Para ler uma foto, clique na câmera. Caixa fechado para teste.</>:
           <>Teste <b className="text-foreground">Cadastrar por foto</b> com um modelo novo. BR7760 C4 já está cadastrado. Ao recarregar, os dados de teste são apagados.</>}
           <details className="mt-2"><summary className="cursor-pointer text-primary">Ver e baixar etiqueta de teste</summary>
@@ -55,9 +62,9 @@ export default function Local(){
             <img className="bg-white w-full max-w-xl my-2" src={imagem} alt={"Etiqueta "+atual.barcode}/>
             <button className={botao+" bg-muted text-foreground"} onClick={baixar}>Baixar etiqueta em PNG</button>
           </details>
-        </div>
+        </div>}
       </header>
-      <Suspense fallback={<p className="p-4">Abrindo…</p>}>{pdv?<PDV/>:<Produtos/>}</Suspense>
+      <Suspense fallback={<p className="p-4">Abrindo…</p>}>{relatorios?<main className="max-w-6xl mx-auto p-4"><Painel filial="1" range={periodo} exportar/></main>:pdv?<PDV/>:<Produtos/>}</Suspense>
       <Toaster theme="dark" richColors/>
     </div>
   </TooltipProvider></QueryClientProvider></MemoryRouter>;

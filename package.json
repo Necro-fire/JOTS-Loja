@@ -15,7 +15,9 @@
     "predev": "node scripts/leitor.mjs",
     "prebuild:dev": "node scripts/leitor.mjs",
     "test:local": "vitest run --maxWorkers=3 --minWorkers=1 --silent",
-    "check": "tsc --noEmit -p tsconfig.app.json"
+    "check": "tsc --noEmit -p tsconfig.app.json",
+    "dev:externos": "npm run dev -- --open /teste-gestao",
+    "test:externos": "vitest run src/test/externo.test.tsx src/test/gestaoExterna.test.tsx && node scripts/teste-gestao.mjs && node scripts/teste-desempenho.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -1,0 +1,12 @@
+.jt-entry{background:#101c1b;border:1px solid #31524c;border-radius:16px;padding:14px;display:grid;gap:11px;color:#f5fffb;font-size:15px;line-height:1.35;margin:8px 0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.jt-entry .jt-row,.jt-entry .jt-amount{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.jt-entry .jt-amount strong{font-size:20px;color:#85edc9;font-variant-numeric:tabular-nums}
+.jt-entry .jt-row button{flex:1;background:#202e2c;border:1px solid #40504c;color:#fff;font-size:14px;min-height:46px;padding:7px 4px;border-radius:10px;font-weight:600;cursor:pointer}
+.jt-entry .jt-row button[aria-pressed=true]{color:#07231a;background:#80ecc3;border-color:#80ecc3}
+.jt-entry .jt-row button:disabled{opacity:.45}
+.jt-entry p{margin:0;font-size:14px;color:#bbcec9;line-height:1.4}
+.jt-entry label{color:#f4fffa;font-size:15px;margin:0}
+.jt-entry input{display:block;margin-top:6px;background:#070f0d;color:white;padding:11px;font-size:18px;width:100%;border-radius:10px;border:1px solid #7b958e}
+.jt-entry .jt-link{padding:5px 0;min-height:38px;font-size:15px;justify-content:start;text-align:left;color:#88f0c8;border:none;background:transparent;cursor:pointer}
+.jt-entry .jt-error{color:#ffb4aa}
+.jt-entry .jt-last{border-top:1px solid #355049;padding-top:12px}

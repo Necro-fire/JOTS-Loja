@@ -129,11 +129,12 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
 
-        {managementNav.some(i => hasPermission(i.module, i.action)) && (
+        {(isAdmin || managementNav.some(i => hasPermission(i.module, i.action))) && (
           <SidebarGroup>
             <SidebarGroupLabel>Gestão</SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu>{renderNavGroup(managementNav)}</SidebarMenu>
+              <SidebarMenu>{renderNavGroup(managementNav)}
+                {isAdmin && renderNavGroup([{ title: "Vendedores externos", url: "/vendedores-externos", icon: Users, module: "admin", action: "vendedores_externos" }])}</SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
         )}

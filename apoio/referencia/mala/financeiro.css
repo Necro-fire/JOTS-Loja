@@ -1,0 +1,178 @@
+.fin {
+  font-size: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.fin h1,
+.fin h2 {
+  margin: 6px 0;
+  letter-spacing: -0.6px;
+}
+.fin h1 {
+  font-size: 28px;
+}
+.fin h2 {
+  font-size: 20px;
+}
+.fin small,
+.fin .subfin {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #b6c2cf;
+}
+.fin .subfin {
+  margin: 12px 0;
+}
+.fin select,
+.fin input,
+.fin textarea {
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 16px;
+}
+.fin select,
+.fin input[type="search"] {
+  margin: 8px 0;
+}
+.fin .fila,
+.fin .itemfin,
+.fin.aviso {
+  width: 100%;
+  border: 1px solid #303a47;
+  background: #171e27;
+  display: flex;
+  padding: 16px;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  margin: 10px 0;
+  border-radius: 16px;
+}
+.fin .fila span,
+.fin.aviso span {
+  flex: 1;
+}
+.fin .fila svg,
+.fin.aviso svg {
+  color: #68e6b9;
+  flex-shrink: 0;
+}
+.fin .fila.emitir {
+  background: #152238;
+  border-color: #2e486d;
+}
+.fin .fila.emitir svg {
+  color: #9dbcff;
+}
+.fin .fila.revisar,
+.fin.aviso.pend {
+  background: #2b1d21;
+  border-color: #773a41;
+}
+.fin.aviso.pend svg,
+.fin .fila.revisar svg,
+.fin [role="alert"] {
+  color: #ffaba4;
+}
+.fin .graf,
+.fin.ficha,
+.fin .ficha,
+.fin.vinculo {
+  border-radius: 18px;
+  background: #121920;
+  border: 1px solid #283441;
+  padding: 17px;
+  margin: 12px 0;
+}
+.fin .barra {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  background: none;
+  color: white;
+  border: 0;
+  font-weight: 500;
+}
+.fin .barra b {
+  color: var(--c);
+}
+.fin .trilho {
+  margin-top: 9px;
+  background: #29333d;
+  border-radius: 8px;
+  height: 9px;
+  overflow: hidden;
+}
+.fin .trilho div {
+  height: 100%;
+  background: var(--c);
+  border-radius: 8px;
+}
+.fin .itemfin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.fin .itemfin strong {
+  white-space: nowrap;
+}
+.fin button {
+  font-size: 16px;
+  line-height: 1.35;
+  height: auto;
+  min-height: 46px;
+  white-space: normal;
+}
+.fin .ficha,
+.fin.ficha {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fin.vinculo,
+.fin .busca {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.fin .busca input {
+  margin: 0;
+}
+.fin .notice {
+  position: relative;
+}
+.fin label {
+  font-size: 15px;
+  margin: 0;
+}
+.fin details {
+  padding: 14px;
+}
+.fin .line span {
+  text-align: left;
+}
+nav:has(button:nth-child(5)) {
+  gap: 0;
+}
+nav:has(button:nth-child(5)) button {
+  min-width: 0;
+  font-size: clamp(10px, 3.1vw, 12px);
+}
+
+.atalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  background: #12332c;
+  color: #91f5d3;
+  text-decoration: none;
+  font-weight: 650;
+  padding: 14px;
+  border-radius: 14px;
+}

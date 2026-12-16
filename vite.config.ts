@@ -24,7 +24,15 @@ export default defineConfig(({ mode, command, isPreview }) => {
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [local && {
+    name: "relatorios-locais",
+    enforce: "pre",
+    resolveId(id, importer) {
+      if (id === "./consulta" && importer?.replaceAll("\\", "/").endsWith("/relatoriosJ/Painel.tsx")) {
+        return path.resolve(__dirname, "src/relatorioLocal.ts");
+      }
+    },
+  }, react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       ...(local ? Object.fromEntries(adaptadores.map(nome => ["@/" + nome, path.resolve(__dirname, "src/dadosLocais.ts")])) : {}),

@@ -4,6 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import { lazy, Suspense } from "react";
+const VendedorExterno = lazy(() => import("./VendedorExterno"));
 const EquipeMatriz = lazy(() => import("./EquipeMatriz"));
 
 interface ProtectedRouteProps {
@@ -13,7 +14,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, module, action }: ProtectedRouteProps) {
-  const { user, loading, loadError, refreshPermissions, hasPermission, isAdmin, signOut } = useAuth();
+  const { user, profile, loading, loadError, refreshPermissions, hasPermission, isAdmin, signOut } = useAuth();
 
   if (loading) {
     return (
@@ -35,6 +36,14 @@ export function ProtectedRoute({ children, module, action }: ProtectedRouteProps
         <Button onClick={() => refreshPermissions()}>Tentar novamente</Button>
       </div>
     );
+  }
+
+  // Aguarde o perfil do CPF autenticado antes de montar o layout da loja.
+  if (profile === null || (profile && profile.id !== user.id)) {
+    return <div className="flex items-center justify-center min-h-screen"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>;
+  }
+  if (!isAdmin && hasPermission('vendedor_externo', 'acessar')) {
+    return <Suspense fallback={<p>Abrindo vendas externas…</p>}><VendedorExterno key={user.id} /></Suspense>;
   }
 
   if (!isAdmin && hasPermission('cadastro_matriz', 'foto')) {

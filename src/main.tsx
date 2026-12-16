@@ -6,6 +6,11 @@ const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const chave = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
 async function iniciar() {
   if (import.meta.env.DEV && !url && !chave) {
+    if (["/teste-externo","/teste-gestao"].includes(location.pathname)) {
+      const {default: ExternoLocal}=await import("./ExternoLocal");
+      root.render(<ExternoLocal />);
+      return;
+    }
     sessionStorage.removeItem("jots:teste-local:pdv");
     document.documentElement.classList.add("dark");
     try { localStorage.setItem("jots-painel-1","1"); } catch { /* opcional */ }
